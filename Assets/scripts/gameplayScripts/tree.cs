@@ -61,7 +61,7 @@ public class tree : MonoBehaviour
     }
     private void crashing()
     {
-        FarmerTalking.instance.talking("M4U1DER: NOW ITS YOUR TURN TO BE FREE");
+        FarmerTalking.instance.talking("M4U1DER: NOW IT IS YOUR TURN TO FEEL MY PAIN");
         OnDestroy();
         playerData.instance.changePop(5);
         count++;

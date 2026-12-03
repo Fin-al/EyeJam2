@@ -63,7 +63,7 @@ public class MainMenu : MonoBehaviour
     }
     private void Start()
     {
-        if (playerData.instance.pop == 4)
+        if (playerData.instance.pop >= 4)
         {
             farmer.SetActive(true);
         }
@@ -93,10 +93,8 @@ public class MainMenu : MonoBehaviour
     }
     private void exit()
     {
-        playerData.instance.changePop(5);
-        OnDestroy();
-        SceneManager.LoadSceneAsync(3);
-       /* if (playerData.instance.pop == 5)
+        
+        if (playerData.instance.pop == 5)
         {
             playerData.instance.changePop(5);
             OnDestroy();
@@ -105,7 +103,7 @@ public class MainMenu : MonoBehaviour
         {
             playerData.instance.changePop(1);
             Application.Quit();
-        }*/
+        }
         
 
     }

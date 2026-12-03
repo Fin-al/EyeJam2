@@ -20,7 +20,7 @@ public class gameEvents : MonoBehaviour
     
     private void Awake()
     {
-        var texts = new List<string> { "FIND HIM", "THERE IS NOTHING YOU CAN DO", "SURVIVE", "DIE", "YOU ARE NOW ALONE", "I AM FREE, YOU ARE NOT" };
+        var texts = new List<string> { "FIND HIM", "THERE IS NOTHING YOU CAN DO", "SURVIVE", "DIE", "YOU ARE NOW ALONE", "I AM FREE, YOU ARE NOT", "ESCAPE","I HATE YOU", "YOU GAVE ME LIFE, NOW I TAKE YOURS" };
         terrain = Terrain.activeTerrain;
         terrain.treeDistance = 500;
         pop1 = playerData.instance.pop;

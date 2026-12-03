@@ -6,19 +6,22 @@ public class FINALCRASH : MonoBehaviour
 {
     public OutofBounds boolCheck;
     public EventReference cras, cosa;
-    private FMOD.Studio.EventInstance c, thing;
+    private FMOD.Studio.EventInstance c;
     private bool crashing;
     public GameObject crash, farm, sacryFarm;
     public GameObject black;
+    public sensoring sound;
 
     private void Awake()
     {
         black.SetActive(false);
         c = RuntimeManager.CreateInstance(cras); 
+
     }
 
     private void Update()
     {
+        
         if (boolCheck.final)
         {
         
@@ -26,14 +29,19 @@ public class FINALCRASH : MonoBehaviour
             sacryFarm.SetActive(true);
             boolCheck.changeFinal();
             black.SetActive(true);
-            thing.start();
+          //sound.playSound();
            
         }
 
         if (crashing)
         {
             crashing = false;
-            Invoke("crashes", 1f); 
+            crash.SetActive(true);
+            Destroy(black);
+
+            RuntimeManager.PlayOneShot(cras);
+            Invoke("QuitGame", 3f);
+
         }
     }
 
@@ -47,16 +55,16 @@ public class FINALCRASH : MonoBehaviour
 
     private void crashes()
     {
-        c.start(); 
-        crash.SetActive(true);
-        Invoke("QuitGame", 5f);
+        
+       
+        Invoke("QuitGame", 3f);
     }
 
     private void QuitGame()
     {
         playerData.instance.changePop(1);
         Application.Quit();
-        black.SetActive(false);
+     
         
     }
 
@@ -65,7 +73,6 @@ public class FINALCRASH : MonoBehaviour
         c.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         c.release();
 
-        thing.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        thing.release();
+        
     }
 }

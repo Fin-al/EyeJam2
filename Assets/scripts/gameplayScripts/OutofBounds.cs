@@ -84,7 +84,7 @@ public class OutofBounds : MonoBehaviour
             FarmerTalking.instance.HideText();
             touching = false;
             farmer.transform.position = pos;
-            //farmer.transform.rotation = Quaternion.Euler(90f, 0f, 90f);
+            
         }
     }
     public void changeFinal()
